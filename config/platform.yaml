@@ -1,0 +1,37 @@
+# Platform settings: the agents' rules and thresholds. Agents read this file, never config/world.yaml.
+
+catalog:
+  agree_tolerance_cm: 2.0          # two sources agree when every dimension is within this
+  min_independent_sources: 2       # domains that must agree before dimensions count as verified
+  trust_manufacturer_alone: true   # a maker's own page alone gives "single_source", still usable
+  plausible:                       # what the platform believes a category can measure (cm), from its own catalogue
+    sofa:         { w: [120, 360], d: [70, 180], h: [60, 110] }
+    armchair:     { w: [55, 120],  d: [60, 110], h: [60, 120] }
+    coffee_table: { w: [40, 160],  d: [40, 110], h: [25, 55] }
+    tv_unit:      { w: [80, 260],  d: [25, 60],  h: [30, 80] }
+    bookcase:     { w: [40, 200],  d: [20, 50],  h: [80, 240] }
+    rug:          { w: [80, 400],  d: [60, 400], h: [0.3, 4] }
+    floor_lamp:   { w: [15, 70],   d: [15, 70],  h: [100, 210] }
+    sideboard:    { w: [80, 240],  d: [30, 60],  h: [55, 110] }
+    bed:          { w: [90, 230],  d: [190, 240], h: [30, 140] }
+    nightstand:   { w: [30, 70],   d: [25, 55],  h: [35, 75] }
+    wardrobe:     { w: [50, 300],  d: [45, 70],  h: [150, 250] }
+    desk:         { w: [70, 200],  d: [40, 90],  h: [65, 80] }
+
+room:
+  max_wall_sd_cm: 3.0              # ask the customer for a tape-measure photo above this
+  photo_rel_sd: 0.04               # what the platform assumes about a model reading a photo
+
+layout:
+  path_width_cm: 60
+  radiator_gap_cm: 15
+  window_depth_cm: 35
+  dims_margin_sd: 2.0              # inflate footprints by this many standard deviations of the room estimate
+  max_repairs: 6
+
+delivery:
+  margin_cm: 4                     # safety margin on reported widths
+  measure_when_within_cm: 6        # ask for a measured photo when the item clears by less than this
+
+review:
+  flag_unsure_dims: true           # a design using unsure dimensions goes to a human designer

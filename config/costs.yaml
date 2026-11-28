@@ -1,0 +1,7 @@
+# Money and time assumptions used in reports (illustrative, not a real company's numbers).
+return_cost_eur: 180              # collection, restocking and re-delivery for one returned item
+failed_delivery_eur: 120          # second delivery attempt when an item cannot get in
+designer_review_minutes: 25       # a human designer checks a flagged design
+designer_hourly_eur: 45
+manual_asset_eur: 60              # a 3D artist models one product by hand
+customer_photo_minutes: 2         # one extra tape-measure photo

@@ -1,0 +1,90 @@
+# Simulated world. Only src/world and src/eval read this file; agents never do (tests check it).
+# Every rate is an assumption for a furniture catalogue and its customers, not a measurement.
+
+catalog:
+  families_per_category: 14
+  us_brand_share: 0.25            # brands whose pages state inches
+  flatpack:                       # share of products shipped flat-packed, by category
+    wardrobe: 0.7
+    bookcase: 0.6
+    bed: 0.6
+    desk: 0.5
+    nightstand: 0.5
+    tv_unit: 0.4
+    sideboard: 0.3
+    coffee_table: 0.3
+
+web:
+  manufacturer_page: 0.85         # a product has a page on its maker's site
+  manufacturer_missing_depth: 0.06
+  manufacturer_package_shown: 0.7
+  retailer_pages: [1, 3]
+  retailer_inches_share: 0.2
+  retailer_variant_confusion: 0.12  # page shows another variant's dimensions
+  retailer_rounding: 0.2            # values rounded to 5 cm
+  retailer_typo: 0.03
+  retailer_package_as_product: 0.05 # package size printed as product size
+  retailer_missing_field: 0.15
+  marketplace_page: 0.3
+  marketplace_wrong_product: 0.25
+  lookalike_in_search: 0.25         # a similar product's page shows up in the results
+
+homes:
+  scan_available: 0.7               # customer has a phone with a depth sensor
+  second_door: 0.35
+  column: 0.12
+  radiator_under_window: 0.7
+  stairs: 0.55
+  stairs_turn: 0.7
+
+observation:
+  scan_wall_sd: 1.0
+  scan_wall_hole: 0.15              # wall not captured by the scan
+  scan_door_sd: 1.5
+  scan_window_sd: 2.0
+  scan_radiator_missed: 0.35
+  scan_column_missed: 0.1
+  photos_per_room: 4
+  customer_path_rounding: 5         # customers report path widths to the nearest 5 cm
+  customer_reports_leaf: 0.4        # reports the door leaf, not the clear opening (about 4 cm too wide)
+  customer_path_unknown: 0.15
+
+model:                              # how the simulated model reads and reasons
+  standard:
+    read_unit_confusion: 0.02
+    read_swap_wd: 0.03
+    fabricate_missing_loose: 0.5    # invents a missing value when the prompt does not allow null
+    fabricate_missing_strict: 0.08  # same with a schema that allows null
+    photo_length_rel_sd: 0.04
+    photo_radiator_missed: 0.25
+    photo_feature_hallucinated: 0.05
+    style_mistake: 0.1
+    ignores_budget: 0.25
+    spatial_noise_cm: 10
+    forgets_door_swing: 0.4
+    forgets_radiator: 0.5
+    forgets_window: 0.4
+    self_check_recall: 0.5
+    cost_in_per_mtok_eur: 2.8
+    cost_out_per_mtok_eur: 14
+    ms_per_call: 900
+    ms_per_out_token: 12
+  frontier:
+    read_unit_confusion: 0.01
+    read_swap_wd: 0.015
+    fabricate_missing_loose: 0.3
+    fabricate_missing_strict: 0.04
+    photo_length_rel_sd: 0.03
+    photo_radiator_missed: 0.15
+    photo_feature_hallucinated: 0.03
+    style_mistake: 0.05
+    ignores_budget: 0.12
+    spatial_noise_cm: 6
+    forgets_door_swing: 0.2
+    forgets_radiator: 0.3
+    forgets_window: 0.25
+    self_check_recall: 0.65
+    cost_in_per_mtok_eur: 14
+    cost_out_per_mtok_eur: 70
+    ms_per_call: 1800
+    ms_per_out_token: 25
