@@ -1,0 +1,28 @@
+.tape {
+  position: relative;
+  height: 34px;
+  background: var(--tape);
+  border-bottom: 2px solid var(--tape-ink);
+}
+
+.svg {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 22px;
+}
+
+.svg line {
+  stroke: var(--tape-ink);
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.numbers span {
+  position: absolute;
+  bottom: 3px;
+  transform: translateX(-50%);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--tape-ink);
+}

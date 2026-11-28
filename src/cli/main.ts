@@ -45,7 +45,8 @@ async function runSplit(
   return { rows, example };
 }
 
-/** A living room where the model alone fails in the real room and the platform is right first time. */
+/** A living room where the model alone and the single agent fail, the platform is right first time,
+ * and the model alone has the most problems to show. */
 function pickExample(
   seed: number,
   homes: number,
@@ -55,13 +56,20 @@ function pickExample(
   const ids = [...new Set(ex.map((e) => e.outcome.design.homeId))];
   const score = (id: string, d: string) =>
     ex.find((e) => e.outcome.design.homeId === id && e.design === d)?.score;
-  const good = ids.filter(
-    (id) =>
-      world.home(id).kind === "living" &&
-      score(id, "model_alone")?.invalid &&
-      score(id, "platform")?.rightFirstTime,
-  );
-  const id = good.find((x) => score(x, "single_agent")?.invalid ?? false) ?? good[0] ?? ids[0];
+  const problems = (id: string) => {
+    const s = score(id, "model_alone");
+    return s ? Object.values(s.violations).reduce((a, b) => a + (b ?? 0), 0) + s.failedDeliveries : 0;
+  };
+  const good = ids
+    .filter(
+      (id) =>
+        world.home(id).kind === "living" &&
+        score(id, "model_alone")?.invalid &&
+        score(id, "single_agent")?.invalid &&
+        score(id, "platform")?.rightFirstTime,
+    )
+    .sort((a, b) => problems(b) - problems(a));
+  const id = good[0] ?? ids[0];
   if (!id) return null;
   return buildExample(
     seed,
@@ -106,12 +114,27 @@ async function main(): Promise<void> {
           );
           process.exit(2);
         }
-        const { rows, example } = await runSplit("heldout", true);
+        const { rows } = await runSplit("heldout");
         writeSplit("heldout", rows);
-        if (example) writeFileSync(`${REPORTS}example.json`, `${JSON.stringify(example)}\n`);
         writeLock();
         report();
       } else throw new Error("usage: ard eval dev|heldout");
+      return;
+    }
+    case "example": {
+      // The room in the viewer comes from a dev seed, so it can be regenerated at any time.
+      const seed = Number(flag("seed", "2"));
+      const homes = SPLITS.dev.homes;
+      const res = await runSeed(
+        seed,
+        homes,
+        DESIGNS,
+        Array.from({ length: homes }, (_, k) => `h${seed}-${k}`),
+      );
+      const example = pickExample(seed, homes, res.examples);
+      if (example) writeFileSync(`${REPORTS}example.json`, `${JSON.stringify(example)}\n`);
+      console.log(`example room ${example?.homeId} from dev seed ${seed}`);
+      report();
       return;
     }
     case "lock": {
@@ -169,7 +192,7 @@ async function main(): Promise<void> {
     }
     default:
       console.log(
-        "usage: ard eval dev|heldout · ard lock check · ard report · ard smoke · ard design --seed N --home ID · ard ingest --seed N --sku ID",
+        "usage: ard eval dev|heldout · ard example --seed N · ard lock check · ard report · ard smoke · ard design --seed N --home ID · ard ingest --seed N --sku ID",
       );
   }
 }

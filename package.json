@@ -26,7 +26,8 @@
     "report": "tsx src/cli/main.ts report",
     "smoke": "tsx src/cli/main.ts smoke",
     "web:dev": "npm --workspace apps/web run dev",
-    "web:build": "npm --workspace apps/web run build"
+    "web:build": "npm --workspace apps/web run build",
+    "example": "tsx src/cli/main.ts example --seed 2"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",

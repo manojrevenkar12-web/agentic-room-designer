@@ -1,0 +1,44 @@
+.group {
+  justify-self: start;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  padding: var(--s1);
+  border: 1.5px solid var(--graphite);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+}
+
+.option {
+  position: relative;
+  padding: var(--s2) var(--s4);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.option[data-on="true"] {
+  color: var(--paper);
+}
+
+.thumb {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-control);
+  background: var(--graphite);
+}
+
+.text {
+  position: relative;
+  display: grid;
+  font-weight: 560;
+  font-size: var(--fs-sm);
+}
+
+.hint {
+  font-weight: 400;
+  font-size: var(--fs-xs);
+  opacity: 0.75;
+}

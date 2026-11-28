@@ -1,0 +1,18 @@
+{
+ "sha256": "e841a6c5e93c0f28704be20e7657b3917577c308a11c1b24698f55913c9c2870",
+ "code": "d6db44199fcd3d4b",
+ "config": "854aeaffc5a98c20",
+ "seeds": [
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110
+ ],
+ "note": "held-out seeds were run once; do not tune to them"
+}

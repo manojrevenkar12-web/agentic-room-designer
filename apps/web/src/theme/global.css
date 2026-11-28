@@ -1,0 +1,96 @@
+@import "@fontsource-variable/bricolage-grotesque";
+
+:root {
+  --plaster: #e7eae6;
+  --plaster-deep: #d9ddd8;
+  --paper: #f6f7f4;
+  --graphite: #22252a;
+  --graphite-soft: #4b5058;
+  --rule: #c3c8c2;
+  --oak: #b88a5a;
+  --tape: #f0c541;
+  --tape-ink: #5a4a0f;
+  --problem: #b3264d;
+  --problem-wash: #f3dce3;
+  --pass: #2e6a55;
+  --pass-wash: #dcebe4;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 72px;
+
+  --fs-xs: 0.8rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.25rem;
+  --fs-lg: 1.5625rem;
+  --fs-xl: 1.953rem;
+  --fs-xxl: 3.05rem;
+
+  --measure: 68ch;
+  --page: 1240px;
+  --radius-control: 999px;
+  --radius-surface: 6px;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --dur-quick: 180ms;
+
+  font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  font-variation-settings: "wdth" 100;
+  color: var(--graphite);
+  background: var(--plaster);
+  font-size: 16px;
+  line-height: 1.5;
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+}
+
+p {
+  margin: 0;
+  max-width: var(--measure);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--graphite);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

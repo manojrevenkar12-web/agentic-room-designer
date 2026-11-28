@@ -87,7 +87,14 @@ export function scoreDesign(world: World, outcome: DesignOutcome): DesignScore {
   // A wrong plan alone is not a return: the customer can move things around.
   let fitReturns = 0;
   if (violations.length > 0) {
-    const items = placements.map((p) => ({ key: p.key, productId: p.productId, category: p.category, dims: p.dims, must: true, wall: null }));
+    const items = placements.map((p) => ({
+      key: p.key,
+      productId: p.productId,
+      category: p.category,
+      dims: p.dims,
+      must: true,
+      wall: null,
+    }));
     fitReturns = solveLayout(truth, items, 0, { ...DEFAULT_CHECK, cell: 10 }).unplaced.length;
   }
   let failedDeliveries = 0;

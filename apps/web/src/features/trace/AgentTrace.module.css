@@ -1,0 +1,34 @@
+.wrap {
+  display: grid;
+  gap: var(--s3);
+}
+
+.heading {
+  font-size: var(--fs-md);
+}
+
+.list {
+  margin: 0;
+  padding-left: var(--s6);
+  display: grid;
+  gap: var(--s2);
+  max-width: 90ch;
+}
+
+.step {
+  padding-left: var(--s2);
+}
+
+.step::marker {
+  font-weight: 700;
+  color: var(--graphite-soft);
+}
+
+.agent {
+  font-weight: 650;
+  margin-right: var(--s2);
+}
+
+.action {
+  color: var(--graphite-soft);
+}

@@ -1,0 +1,131 @@
+.section {
+  display: grid;
+  gap: var(--s5);
+}
+
+.intro {
+  display: grid;
+  gap: var(--s4);
+}
+
+.title {
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  font-weight: 760;
+  font-variation-settings: "wdth" 78;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.lede {
+  font-size: var(--fs-md);
+  line-height: 1.45;
+  color: var(--graphite-soft);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  border: 1.5px solid var(--graphite);
+  border-radius: var(--radius-surface);
+  overflow: hidden;
+  background: var(--paper);
+}
+
+@media (max-width: 860px) {
+  .stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+.scene {
+  position: relative;
+  min-height: 460px;
+  border-right: 1.5px solid var(--graphite);
+}
+
+@media (max-width: 860px) {
+  .scene {
+    border-right: 0;
+    border-bottom: 1.5px solid var(--graphite);
+  }
+}
+
+.dims {
+  position: absolute;
+  left: var(--s4);
+  bottom: var(--s4);
+  padding: var(--s1) var(--s3);
+  background: var(--tape);
+  color: var(--tape-ink);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  border-radius: 2px;
+}
+
+.panel {
+  padding: var(--s5);
+  overflow: auto;
+  max-height: 560px;
+}
+
+.verdict {
+  font-size: var(--fs-lg);
+  font-weight: 650;
+  line-height: 1.2;
+  color: var(--problem);
+  margin-bottom: var(--s4);
+}
+
+.verdict[data-ok="true"] {
+  color: var(--pass);
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s1);
+}
+
+.item {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: var(--s2) var(--s3);
+  border: 0;
+  border-left: 3px solid var(--pass);
+  background: transparent;
+  text-align: left;
+  cursor: default;
+  transition: background var(--dur-quick) var(--ease-out);
+}
+
+.item[data-bad="true"] {
+  border-left-color: var(--problem);
+}
+
+.item:hover,
+.item:focus-visible {
+  background: var(--plaster);
+}
+
+.itemName {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+.itemNote {
+  font-size: var(--fs-xs);
+  color: var(--graphite-soft);
+}
+
+.item[data-bad="true"] .itemNote {
+  color: var(--problem);
+}
+
+.flags {
+  margin-top: var(--s4);
+  font-size: var(--fs-sm);
+  color: var(--graphite-soft);
+}

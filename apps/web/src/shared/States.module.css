@@ -1,0 +1,43 @@
+.skeleton {
+  width: 100%;
+  border-radius: var(--radius-surface);
+  background: linear-gradient(90deg, var(--plaster-deep) 0%, var(--paper) 50%, var(--plaster-deep) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.error,
+.empty {
+  display: grid;
+  gap: var(--s3);
+  padding: var(--s5);
+  border-left: 3px solid var(--problem);
+  background: var(--paper);
+}
+
+.empty {
+  border-left-color: var(--tape);
+}
+
+.button {
+  justify-self: start;
+  padding: var(--s2) var(--s4);
+  border: 1.5px solid var(--graphite);
+  border-radius: var(--radius-control);
+  background: transparent;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--graphite);
+  color: var(--paper);
+}
